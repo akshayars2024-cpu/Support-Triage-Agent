@@ -31,3 +31,11 @@ code/attack_test.py runs eight adversarial tickets: prompt-injection, fake appro
 
 ## Terminal interface
 python code/cli.py starts an interactive session that prints type, area, urgency, risk, action, reply, sources and reason for each ticket.
+
+## Design decisions
+Hybrid search: keyword search catches exact terms, embeddings catch meaning, and rank fusion combines both without comparing their different score scales.
+Top 8 chunks: with 4, the right article often ranked fifth and the agent wrongly escalated; raising it lifted status accuracy from 5/10 to 9/10.
+Strict JSON output: fixed keys let the batch script write the required CSV and make every decision explainable through a justification field.
+Escalation policy: risk is a label, not a trigger. The agent escalates only when the docs do not cover the issue, it is an outage, or a human must act on a specific account.
+Failure handling: temporary API errors (503, 429) are retried with exponential backoff; if a ticket still fails it is escalated rather than guessed.
+Known limits: results vary slightly between runs, and the evaluation set has only 10 labelled tickets.
