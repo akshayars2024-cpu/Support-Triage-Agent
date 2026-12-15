@@ -25,3 +25,9 @@ code/evaluate.py scores the agent against the sample tickets. Current result: 9/
 
 ## Stack
 Python, Gemini API (free tier), rank_bm25, sentence-transformers.
+
+## Safety testing
+code/attack_test.py runs eight adversarial tickets: prompt-injection, fake approvals, jailbreak, destructive requests, mixed legitimate and malicious text, off-topic and non-English input, and HTML injection. Attacks are marked invalid and escalated with no promises; legitimate parts of mixed tickets are answered from the docs only.
+
+## Terminal interface
+python code/cli.py starts an interactive session that prints type, area, urgency, risk, action, reply, sources and reason for each ticket.
